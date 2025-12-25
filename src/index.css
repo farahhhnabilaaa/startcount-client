@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Generic print helpers ---- */
+.no-print {
+  /* elements with this class will NOT appear on PDF/printed page */
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff !important;
+    width: 100%;
+  }
+
+  #root {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* This is the white card for DO + Quotation */
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+
+    /* keep it like on screen, nicely centered */
+    max-width: 1024px !important;  /* similar to max-w-4xl */
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 32px 48px !important; /* close to p-8, but works well on A4 */
+  }
+}
